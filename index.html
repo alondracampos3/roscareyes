@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Rosca de Reyes Lucake’S</title>
-<meta name="claude:search" content="Tienda en línea de un solo producto para pedir una rosca de Reyes con Nutella y galleta Lotus. Muestra fotos, precio y detalles, y un formulario con nombre, WhatsApp, día de recolección, método de pago y total. Estilo blanco y dorado de pastelería; formulario de pedidos, ecommerce, checkout.">
+<meta name="claude:search" content="Tienda en línea de un solo producto para pedir una rosca de Reyes con Nutella y galleta Lotus. Muestra fotos, precio y detalles, y un formulario con nombre, WhatsApp, día de recolección, método de pago y total; al terminar se descarga un PDF con el pedido y la ubicación. Estilo blanco y dorado de pastelería; formulario de pedidos, ecommerce, checkout.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Aparta tu rosca de Reyes rellena de queso crema, con Nutella y galleta Lotus.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -38,7 +38,8 @@
         <div><dt>Porciones</dt><dd>12 a 15 personas</dd></div>
         <div><dt>Incluye</dt><dd>4 monos</dd></div>
         <div><dt>Recolección</dt><dd data-fechas></dd></div>
-        <div><dt>Lugar</dt><dd data-lugar></dd></div>
+        <div><dt>Horario</dt><dd data-horario></dd></div>
+        <div><dt>Lugar</dt><dd><span data-lugar></span> <a data-mapa>Ver mapa</a></dd></div>
       </dl>
       <div class="compra">
         <div class="cantidad" role="group" aria-label="Cantidad de roscas">
@@ -93,7 +94,7 @@
         <output data-cantidad>1</output>
         <button type="button" data-suma="1" aria-label="Agregar una rosca">+</button>
       </div>
-      <p class="recoge">Recoges en <strong data-lugar></strong><span id="r-fecha"></span></p>
+      <p class="recoge">Recoges en <strong data-lugar></strong><span id="r-fecha"></span><a data-mapa>Ver mapa</a></p>
       <p class="total"><span>Total a pagar</span><strong data-total aria-live="polite"></strong></p>
       <button class="boton" type="submit" form="forma" id="enviar">Confirmar pedido</button>
       <p class="error" id="e-envio" role="alert"></p>
@@ -108,12 +109,19 @@
     <p id="g-texto"></p>
     <dl id="g-datos"></dl>
     <p id="g-pago"></p>
-    <button class="boton" type="button" id="otro">Hacer otro pedido</button>
+    <div class="acciones">
+      <button class="boton" type="button" id="pdf">Descargar PDF</button>
+      <a class="boton claro" data-mapa>Cómo llegar</a>
+    </div>
+    <p class="error" id="e-pdf" role="alert"></p>
+    <button class="enlace" type="button" id="otro">Hacer otro pedido</button>
   </div>
 </main>
 
-<footer><p><span data-lugar></span></p><p>Lucake’S by Lucia Campos</p></footer>
+<footer><p><span data-lugar></span>, de <span data-horario></span> · <a data-mapa>Ver mapa</a></p><p>Lucake’S by Lucia Campos</p></footer>
 <script src="config.js"></script>
+<script src="lib/jspdf.umd.min.js" defer></script>
+<script src="recibo.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

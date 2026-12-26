@@ -3,7 +3,7 @@ import { createClientFromRequest } from "npm:@base44/sdk";
 // Mantener igual que en config.js
 const PRECIO = 600;
 const MAXIMO = 10;
-const FECHAS = ["2027-02-05", "2027-02-06"];
+const FECHAS = ["2027-01-05", "2027-01-06"];
 const PAGOS = ["transferencia", "efectivo"];
 
 const cors = {

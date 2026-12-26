@@ -3,7 +3,8 @@
 Tienda de un solo producto que levanta pedidos y los manda a Base44.
 
 - `index.html`, `estilos.css`, `app.js`: la página
-- `config.js`: precio, fechas, lugar, métodos de pago y conexión
+- `recibo.js`: PDF que se descarga al terminar (usa `lib/jspdf.umd.min.js`, licencia MIT)
+- `config.js`: precio, fechas, horario, lugar, mapa, métodos de pago y conexión
 - `base44/`: tabla y función para recibir los pedidos
 
 ## Conectar con Base44

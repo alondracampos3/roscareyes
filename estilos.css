@@ -76,6 +76,14 @@ label,legend{font-weight:500;padding:0}
 #gracias img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 78%;border-radius:20px}
 #gracias h1{outline:0;overflow-wrap:anywhere}
 #gracias p{margin:14px 0 20px}
+a{color:var(--oro);text-underline-offset:3px}
+dd a{white-space:nowrap}
+.recoge a{display:inline-block}
+.boton.claro{background:#fff;color:var(--oro);box-shadow:inset 0 0 0 1.5px var(--oro)}
+.boton.claro:hover{background:var(--miel)}
+.acciones{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.enlace{border:0;background:none;color:var(--oro);text-decoration:underline;text-underline-offset:3px;min-height:44px;padding:0;margin-top:12px;cursor:pointer}
+footer a{color:var(--oro-claro)}
 footer{background:var(--tinta);color:#fff;padding:28px 20px;text-align:center}
 @media(max-width:759px){#gracias img{aspect-ratio:16/9}}
 @media(min-width:680px){

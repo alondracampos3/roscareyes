@@ -28,6 +28,8 @@
   // Textos que dependen de config.js
   poner("[data-precio]", pesos(T.precio));
   poner("[data-lugar]", T.lugar);
+  poner("[data-horario]", T.horario);
+  todos("[data-mapa]").forEach((a) => Object.assign(a, { href: T.mapa, target: "_blank", rel: "noopener" }));
   const mismoMes = new Set(T.fechas.map((f) => partes(f).mes)).size === 1;
   poner("[data-fechas]", mismoMes
     ? T.fechas.map((f) => partes(f).dia).join(" y ") + " de " + partes(T.fechas[0]).mes
@@ -71,7 +73,7 @@
     poner("[data-total]", pesos(cantidad * T.precio));
     todos("[data-suma]").forEach((b) => (b.disabled = b.dataset.suma < 0 ? cantidad <= 1 : cantidad >= T.maximo));
     const { fecha } = leer();
-    $("r-fecha").textContent = fecha ? `el ${fechaLarga(fecha)}` : "";
+    $("r-fecha").textContent = fecha ? `el ${fechaLarga(fecha)}, de ${T.horario}` : "";
   };
   todos("[data-suma]").forEach((b) => b.addEventListener("click", () => {
     cantidad = Math.min(T.maximo, Math.max(1, cantidad + Number(b.dataset.suma)));
@@ -109,22 +111,36 @@
     if (!r.ok || res.ok !== true) throw Object.assign(new Error("rechazado"), { aviso: res.error });
   };
 
+  let ultimo = null; // datos del recibo del último pedido
+  const descargar = async () => {
+    $("e-pdf").textContent = "";
+    try {
+      await window.descargarRecibo(ultimo);
+    } catch {
+      $("e-pdf").textContent = "No se pudo descargar el PDF. Toma una captura de esta pantalla.";
+    }
+  };
+  $("pdf").addEventListener("click", descargar);
+
   const agradecer = (p) => {
     const prueba = !T.endpoint, total = pesos(p.cantidad * T.precio) + " MXN";
     $("g-titulo").textContent = prueba ? "Así se verá tu confirmación" : `¡Gracias, ${p.nombre.split(" ")[0]}!`;
     $("g-texto").textContent = prueba
       ? "Este pedido es de prueba y no se guardó en ningún lado."
-      : "Tu rosca quedó apartada. Guarda una captura de esta pantalla.";
-    $("g-datos").replaceChildren(...[
-      ["Folio", p.folio], ["Nombre", p.nombre], ["Roscas", p.cantidad], ["Recoges", fechaLarga(p.fecha)],
+      : "Tu rosca quedó apartada. Descargamos un PDF con tu pedido y la ubicación.";
+    const pago = T.pagos.find((x) => x.id === p.pago);
+    const datos = [
+      ["Folio", p.folio], ["Nombre", p.nombre], ["WhatsApp", p.whatsapp], ["Roscas", String(p.cantidad)], ["Recoges", fechaLarga(p.fecha)], ["Horario", T.horario],
       ["Lugar", T.lugar], ["Total a pagar", total],
-    ].map(([a, b]) => {
+    ];
+    $("g-datos").replaceChildren(...datos.map(([a, b]) => {
       const fila = document.createElement("div"), dt = document.createElement("dt"), dd = document.createElement("dd");
       dt.textContent = a; dd.textContent = b; fila.append(dt, dd);
       return fila;
     }));
-    const pago = T.pagos.find((x) => x.id === p.pago);
-    $("g-pago").textContent = `${pago.nombre}: ${pago.nota[0].toLowerCase()}${pago.nota.slice(1)}.`;
+    const notaPago = `${pago.nombre}: ${pago.nota[0].toLowerCase()}${pago.nota.slice(1)}.`;
+    $("g-pago").textContent = notaPago;
+    ultimo = { folio: p.folio, datos, notaPago, mapa: T.mapa, prueba };
     $("tienda").hidden = true; $("gracias").hidden = false;
     scrollTo({ top: 0, behavior: "instant" });
     $("g-titulo").focus({ preventScroll: true });
@@ -145,6 +161,7 @@
     try {
       await enviar(pedido);
       agradecer(pedido);
+      descargar();
       forma.reset(); cantidad = 1; folio = nuevoFolio(); borrar(); pintar();
     } catch (err) {
       $("e-envio").textContent = err.aviso || "No pudimos enviar tu pedido. Revisa tu internet e inténtalo otra vez.";
