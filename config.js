@@ -4,7 +4,7 @@
 window.TIENDA = {
   // URL de la función en Base44, por ejemplo: https://TU-APP.base44.app/functions/crearPedidoRosca
   // Mientras esté vacía, el formulario trabaja en modo de prueba y NO guarda pedidos.
-  endpoint: "",
+  endpoint: "https://lucake-s-app-correcta.base44.app/functions/crearPedidoRosca",
   precio: 600,
   maximo: 10,
   fechas: ["2027-01-05", "2027-01-06"], // año-mes-día
