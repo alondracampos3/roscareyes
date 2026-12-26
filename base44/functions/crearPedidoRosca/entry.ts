@@ -42,6 +42,7 @@ Deno.serve(async (req) => {
         metodo_pago: d.pago,
         total: cantidad * PRECIO, // el total se calcula aquí, no se confía en el navegador
         estado: "nuevo",
+        entregado: false,
       });
     }
     return responder({ ok: true, folio });

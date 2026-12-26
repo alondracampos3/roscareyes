@@ -9,7 +9,8 @@
     "metodo_pago": { "type": "string", "enum": ["transferencia", "efectivo"] },
     "cantidad": { "type": "number", "description": "Número de roscas" },
     "total": { "type": "number", "description": "Total a pagar en MXN" },
-    "estado": { "type": "string", "enum": ["nuevo", "pagado", "entregado", "cancelado"], "default": "nuevo" }
+    "estado": { "type": "string", "enum": ["nuevo", "pagado", "cancelado"], "default": "nuevo" },
+    "entregado": { "type": "boolean", "default": false, "description": "Se marca al entregar la rosca" }
   },
   "required": ["folio", "nombre", "whatsapp", "fecha_recoleccion", "metodo_pago", "cantidad", "total"],
   // Solo administradores ven o cambian pedidos. El formulario guarda por medio de la función.

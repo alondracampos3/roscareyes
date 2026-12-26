@@ -11,7 +11,7 @@ Tienda de un solo producto que levanta pedidos y los manda a Base44.
 
 1. En el chat de tu app de Base44 pega esto, seguido del contenido de los dos archivos:
 
-   > Crea la entidad `PedidoRosca` y la función de backend `crearPedidoRosca` exactamente con este código. La función debe ser pública (sin iniciar sesión). Agrega una página solo para administradores con los pedidos, filtro por día de recolección y opción de cambiar el estado.
+   > Crea la entidad `PedidoRosca` y la función de backend `crearPedidoRosca` exactamente con este código. La función debe ser pública (sin iniciar sesión). Agrega al menú una sección nueva "Roscas de Reyes", solo para administradores y solo con los registros de `PedidoRosca`, con filtro por día y una casilla "Entregado" que guarde el campo `entregado` y pinte el pedido de verde.
 
    - `base44/entities/PedidoRosca.jsonc`
    - `base44/functions/crearPedidoRosca/entry.ts`
