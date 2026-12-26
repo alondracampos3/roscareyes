@@ -1,0 +1,22 @@
+{
+  "name": "PedidoRosca",
+  "type": "object",
+  "properties": {
+    "folio": { "type": "string", "description": "Folio que ve el cliente" },
+    "nombre": { "type": "string", "description": "Nombre del cliente" },
+    "whatsapp": { "type": "string", "description": "WhatsApp a 10 dígitos" },
+    "fecha_recoleccion": { "type": "string", "format": "date", "description": "Día de recolección" },
+    "metodo_pago": { "type": "string", "enum": ["transferencia", "efectivo"] },
+    "cantidad": { "type": "number", "description": "Número de roscas" },
+    "total": { "type": "number", "description": "Total a pagar en MXN" },
+    "estado": { "type": "string", "enum": ["nuevo", "pagado", "entregado", "cancelado"], "default": "nuevo" }
+  },
+  "required": ["folio", "nombre", "whatsapp", "fecha_recoleccion", "metodo_pago", "cantidad", "total"],
+  // Solo administradores ven o cambian pedidos. El formulario guarda por medio de la función.
+  "rls": {
+    "create": { "user_condition": { "role": "admin" } },
+    "read": { "user_condition": { "role": "admin" } },
+    "update": { "user_condition": { "role": "admin" } },
+    "delete": { "user_condition": { "role": "admin" } }
+  }
+}

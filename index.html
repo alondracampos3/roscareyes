@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<title>Rosca de Reyes Lucake’S</title>
+<meta name="claude:search" content="Tienda en línea de un solo producto para pedir una rosca de Reyes con Nutella y galleta Lotus. Muestra fotos, precio y detalles, y un formulario con nombre, WhatsApp, día de recolección, método de pago y total. Estilo blanco y dorado de pastelería; formulario de pedidos, ecommerce, checkout.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Aparta tu rosca de Reyes rellena de queso crema, con Nutella y galleta Lotus.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Niconne&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header><img src="img/logo.png" width="432" height="160" alt="Lucake’S by Lucia Campos"></header>
+<p id="prueba" hidden>Modo de prueba: los pedidos todavía no se guardan.</p>
+
+<main id="tienda">
+  <section class="producto">
+    <div class="galeria">
+      <div class="fotos" id="fotos" tabindex="0" role="region" aria-label="Fotos de la rosca">
+        <img src="img/rosca-entera.jpg" width="1200" height="1600" alt="Rosca completa cubierta con Nutella y galletas Lotus, dentro de su caja">
+        <img src="img/rosca-rebanada.jpg" width="1200" height="1600" alt="Rosca con una rebanada cortada que deja ver el relleno de queso crema">
+        <img src="img/rosca-caja.jpg" width="1200" height="1600" alt="Caja verde con letras doradas que dicen Rosca de Reyes, tradición que une">
+      </div>
+      <div class="minis" id="minis">
+        <button type="button" aria-label="Ver rosca completa" aria-current="true"><img src="img/rosca-entera.jpg" alt=""></button>
+        <button type="button" aria-label="Ver relleno"><img src="img/rosca-rebanada.jpg" alt=""></button>
+        <button type="button" aria-label="Ver caja"><img src="img/rosca-caja.jpg" alt=""></button>
+      </div>
+    </div>
+
+    <div class="ficha">
+      <h1>Rosca de Reyes</h1>
+      <p class="precio"><span data-precio></span> <small>MXN</small></p>
+      <p class="intro">Rellena de queso crema, con toques de cajeta y chispas de chocolate. Cubierta con Nutella y galleta Lotus.</p>
+      <dl>
+        <div><dt>Porciones</dt><dd>12 a 15 personas</dd></div>
+        <div><dt>Incluye</dt><dd>4 monos</dd></div>
+        <div><dt>Recolección</dt><dd data-fechas></dd></div>
+        <div><dt>Lugar</dt><dd data-lugar></dd></div>
+      </dl>
+      <div class="compra">
+        <div class="cantidad" role="group" aria-label="Cantidad de roscas">
+          <button type="button" data-suma="-1" aria-label="Quitar una rosca">−</button>
+          <output data-cantidad aria-live="polite">1</output>
+          <button type="button" data-suma="1" aria-label="Agregar una rosca">+</button>
+        </div>
+        <a class="boton" href="#pedido">Pedir mi rosca</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pedido" id="pedido">
+    <form id="forma" novalidate>
+      <h2>Aparta tu rosca</h2>
+
+      <div class="campo">
+        <label for="nombre">¿A nombre de quién?</label>
+        <input id="nombre" name="nombre" autocomplete="name" maxlength="80" placeholder="Nombre y apellido" aria-describedby="e-nombre">
+        <p class="error" id="e-nombre"></p>
+      </div>
+
+      <div class="campo">
+        <label for="whatsapp">Tu WhatsApp</label>
+        <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="10 dígitos" aria-describedby="e-whatsapp">
+        <p class="error" id="e-whatsapp"></p>
+      </div>
+
+      <fieldset class="campo" aria-describedby="e-fecha">
+        <legend>¿Qué día pasas por ella?</legend>
+        <div class="opciones" id="fechas"></div>
+        <p class="error" id="e-fecha"></p>
+      </fieldset>
+
+      <fieldset class="campo" aria-describedby="e-pago">
+        <legend>¿Cómo prefieres pagar?</legend>
+        <div class="opciones" id="pagos"></div>
+        <p class="error" id="e-pago"></p>
+      </fieldset>
+
+      <div class="trampa" aria-hidden="true"><label for="sitio">No llenar</label><input id="sitio" name="sitio" tabindex="-1" autocomplete="off"></div>
+    </form>
+
+    <aside class="resumen" aria-label="Resumen del pedido">
+      <h2>Tu pedido</h2>
+      <div class="linea">
+        <img src="img/rosca-entera.jpg" alt="">
+        <div><strong>Rosca de Reyes</strong><span><span data-precio></span> cada una</span></div>
+      </div>
+      <div class="cantidad" role="group" aria-label="Cantidad de roscas">
+        <button type="button" data-suma="-1" aria-label="Quitar una rosca">−</button>
+        <output data-cantidad>1</output>
+        <button type="button" data-suma="1" aria-label="Agregar una rosca">+</button>
+      </div>
+      <p class="recoge">Recoges en <strong data-lugar></strong><span id="r-fecha"></span></p>
+      <p class="total"><span>Total a pagar</span><strong data-total aria-live="polite"></strong></p>
+      <button class="boton" type="submit" form="forma" id="enviar">Confirmar pedido</button>
+      <p class="error" id="e-envio" role="alert"></p>
+    </aside>
+  </section>
+</main>
+
+<main id="gracias" hidden>
+  <img src="img/rosca-entera.jpg" width="1200" height="1600" alt="">
+  <div>
+    <h1 tabindex="-1" id="g-titulo"></h1>
+    <p id="g-texto"></p>
+    <dl id="g-datos"></dl>
+    <p id="g-pago"></p>
+    <button class="boton" type="button" id="otro">Hacer otro pedido</button>
+  </div>
+</main>
+
+<footer><p><span data-lugar></span></p><p>Lucake’S by Lucia Campos</p></footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
